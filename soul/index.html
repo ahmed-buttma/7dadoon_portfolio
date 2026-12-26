@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>this is your soul btw</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="this is your soul btw"><meta property="og:description" content="في إشي إلك جوا"><meta name="robots" content="noindex,nofollow">
+<style>body{margin:0;height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;background:#132a66;color:#fff6e9;font:700 20px Tahoma,sans-serif;text-align:center}div{width:220px;height:12px;border-radius:9px;background:#ffffff33;overflow:hidden}i{display:block;height:100%;width:0;background:#ffd257}</style></head>
+<body><span id="m">استني شوي، الروح جاية</span><div><i id="p"></i></div>
+<script>(async()=>{const m=document.getElementById('m'),p=document.getElementById('p');
+const k=location.hash.slice(1);if(!k){m.textContent='الرابط ناقص. افتحيه كامل زي ما وصلك.';return}
+try{const r=await fetch('data.bin');if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0,a=[];let g=0;const d=r.body.getReader();
+for(;;){const{done,value}=await d.read();if(done)break;a.push(value);g+=value.length;if(n)p.style.width=Math.min(100,g/n*100)+'%'}
+const b=new Uint8Array(await new Blob(a).arrayBuffer()),raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),o=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12));
+const h=new DataView(o).getUint32(0),list=JSON.parse(new TextDecoder().decode(new Uint8Array(o,4,h)));let q=4+h,html='';
+const T={jpg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',mp3:'audio/mpeg'};
+for(const[f,l]of list){const s=new Uint8Array(o,q,l);q+=l;if(f==='index.html'){html=new TextDecoder().decode(s);continue}const e=f.split('.').pop();html=html.split('@@'+f+'@@').join(URL.createObjectURL(new Blob([s],{type:T[e]}))+(e==='mp4'?'#.mp4':''))}
+document.open();document.write(html);document.close()}catch(e){m.textContent='ما فتح. جربي كمان مرة، أو تأكدي إن الرابط كامل.'}})()</script></body></html>
