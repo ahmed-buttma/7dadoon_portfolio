@@ -7,11 +7,12 @@
 <body><span id="m">استني شوي، الروح جاية</span><div><i id="p"></i></div>
 <script>(async()=>{const m=document.getElementById('m'),p=document.getElementById('p');
 const k=location.hash.slice(1);if(!k){m.textContent='الرابط ناقص. افتحيه كامل زي ما وصلك.';return}
-try{const r=await fetch('data.bin?v=2');if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0,a=[];let g=0;const d=r.body.getReader();
+try{const r=await fetch('core.bin?v=3');if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0,a=[];let g=0;const d=r.body.getReader();
 for(;;){const{done,value}=await d.read();if(done)break;a.push(value);g+=value.length;if(n)p.style.width=Math.min(100,g/n*100)+'%'}
 const b=new Uint8Array(await new Blob(a).arrayBuffer()),raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),o=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12));
 const h=new DataView(o).getUint32(0),list=JSON.parse(new TextDecoder().decode(new Uint8Array(o,4,h)));let q=4+h,html='';
 const T={jpg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',mp3:'audio/mpeg'};
-for(const[f,l]of list){const s=new Uint8Array(o,q,l);q+=l;if(f==='index.html'){html=new TextDecoder().decode(s);continue}const e=f.split('.').pop();html=html.split('@@'+f+'@@').join(URL.createObjectURL(new Blob([s],{type:T[e]}))+(e==='mp4'?'#.mp4':''))}
+for(const[f,l]of list){const s=new Uint8Array(o,q,l);q+=l;if(f==='index.html'){html=new TextDecoder().decode(s);continue}const e=f.split('.').pop();html=html.split('@@'+f+'@@').join(URL.createObjectURL(new Blob([s],{type:T[e]})))}
+window.LAZY=async f=>{const r=await fetch(f.replace('mp4','bin')+'?v=3');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());return URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12))],{type:'video/mp4'}))};
 document.open();document.write(html);document.close()}catch(e){m.textContent='ما فتح. جربي كمان مرة، أو تأكدي إن الرابط كامل.'}})()</script></body></html>
